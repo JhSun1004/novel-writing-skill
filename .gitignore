@@ -1,0 +1,18 @@
+# Keep repository contents opt-in. Add new distributable paths deliberately.
+*
+!/.gitignore
+!/README.md
+!/skills/
+!/skills/novel-writing/
+!/skills/novel-writing/SKILL.md
+!/skills/novel-writing/agents/
+!/skills/novel-writing/agents/openai.yaml
+!/skills/novel-writing/references/
+!/skills/novel-writing/references/archive.md
+!/skills/novel-writing/references/records.md
+!/skills/novel-writing/references/writing.md
+!/skills/novel-writing/references/compare.md
+!/skills/novel-writing/scripts/
+!/skills/novel-writing/scripts/chapters.py
+!/tests/
+!/tests/test_chapters.py
