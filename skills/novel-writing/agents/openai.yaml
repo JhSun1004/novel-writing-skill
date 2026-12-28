@@ -1,0 +1,4 @@
+interface:
+  display_name: "长篇小说建档与协作写作"
+  short_description: "建立可追溯的小说档案，核对连载改稿，衔接剧情构思、写作与校对"
+  default_prompt: "使用 $novel-writing 整理这部作品的档案，核对当前进度并按我的要求协助创作。"
