@@ -12,7 +12,14 @@
 !/skills/novel-writing/references/records.md
 !/skills/novel-writing/references/writing.md
 !/skills/novel-writing/references/compare.md
+!/skills/novel-writing/references/identity.md
+!/skills/novel-writing/references/memory.md
+!/skills/novel-writing/references/planning.md
+!/skills/novel-writing/references/style.md
+!/skills/novel-writing/references/review.md
+!/skills/novel-writing/references/revision.md
 !/skills/novel-writing/scripts/
 !/skills/novel-writing/scripts/chapters.py
 !/tests/
 !/tests/test_chapters.py
+!/tests/scenarios.md
