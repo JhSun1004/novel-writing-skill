@@ -63,6 +63,28 @@ class RevisionTest(unittest.TestCase):
         self.assertEqual(diff["body_changed"], ["one"])
         self.assertEqual(diff["added"] + diff["missing"], [])
 
+    def test_revised_message_does_not_relabel_an_unchanged_later_scene(self):
+        # The tool locates edits. A later scene can need review even if its text is unchanged.
+        first = "[notice] 通知\n她读完换角单。\n"
+        revised = "[notice] 通知\n信封滑进门内。\n"
+        later = "[stage] 台口\n她把外套交给场务。\n"
+        self.snapshot("old", first + later)
+        self.snapshot("new", later + revised)
+        diff = self.cli("diff", "old", "new")
+        self.assertEqual(diff["body_changed"], ["notice"])
+        self.assertEqual(diff["order_review"], ["stage", "notice"])
+        self.assertFalse(diff["added"] or diff["missing"] or diff["heading_changed"])
+        self.assertEqual(diff, self.cli("diff", "old", "new"))
+
+    def test_identical_scenes_keep_all_possible_previous_ids(self):
+        self.snapshot("old", "[north] 北\n散场。\n[south] 南\n散场。\n")
+        self.snapshot("new", "[exit] 出口\n散场。\n")
+        diff = self.cli("diff", "old", "new")
+        self.assertEqual(diff["possible_id_changes"],
+                         [{"new": "exit", "old_candidates": ["north", "south"]}])
+        self.assertEqual(diff["missing"], ["north", "south"])
+        self.assertEqual(diff["added"], ["exit"])
+
     def test_refuses_ambiguous_or_destructive_inputs(self):
         self.snapshot("old", "[a] A\noriginal")
         saved = (self.root / "old").read_bytes()
